@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>custom css prev</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+<body>
+<div class="div">
+    <p>This is what your custom CSS will look like.</p>
+    <p>Once you are done, copy and paste the code below into your OBS custom CSS settings.</p>
+    <br>
+    <p>Enim do adipisicing amet consectetur minim nisi aute veniam aute ipsum proident esse et occaecat.</p>
+    <p>Nulla elit magna incididunt esse consectetur ea.</p>
+    <p>Eu pariatur dolore quis cupidatat consequat mollit.</p>
+    <p>Adipisicing voluptate excepteur nisi voluptate.</p>
+    </div>
+    <style id="style"></style>
+    <script>
+        const href = window.location.href;
+        const cssFrom = href.split("?")[1];
+        const css = `.div { ${atob(cssFrom)} }`;
+        document.getElementById("style").textContent = css;
+    </script>
+</body>

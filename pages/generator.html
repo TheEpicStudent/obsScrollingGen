@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>OBS scrolling text generator</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/styles.css">
+    </head>
+    <body>
+        <div style="align-items: center; display: flex; flex-direction: column;">
+        <img src="/images/frame.png" width="150%" height="150%" class="background-image">
+        </div>
+        <div style="position: fixed; top: 0; left: 0; z-index: -1; backdrop-filter: blur(75px); height: 100%; width: 100%;"></div>
+        <h1>OBS scrolling text generator</h1>
+        <p>Made by  <a href="https://hackclub.enterprise.slack.com/team/U0A7ZKP5MA4"><slackping>@TheEpicStudent</slackping></a></p>
+        <p>List: <em>(Separate items with commas.)</em></p>
+        <input type="text" id="list" placeholder="List of items, separated by commas" oninput="doit();">
+        <p>Speed:</p>
+        <input type="range" id="speed" min="1" max="100" value="10" oninput="doit();">
+        <p>Direction:</p>
+        <select id="direction" oninput="doit();">
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+            <option value="up">Up</option>
+            <option value="down">Down</option>
+        </select>
+        <br>
+        <br>
+        <button id="generate" onclick="copi();">Copy</button>
+        <br>
+        <br>
+        <sub>Preview:</sub>
+        <br>
+        <br>
+        <embed src="/obs" width="888.81" height="70" id="pre" style="background-color: #fff; border-radius: 15px; align-items: center; justify-content: center;">
+            
+        <script>
+            const button = document.getElementById("generate");
+            function doit() {
+                const list = document.getElementById("list").value;
+                const speed = document.getElementById("speed").value;
+                const direction = document.getElementById("direction").value;
+                const encodedList = btoa(list);
+                const url = `${window.location.origin}/obs.html?${encodedList}&${speed}@${direction}`;
+                document.getElementById("pre").setAttribute("src", url);
+            }
+            function copi() {
+                const list = document.getElementById("list").value;
+                const speed = document.getElementById("speed").value;
+                const direction = document.getElementById("direction").value;
+                const encodedList = btoa(list);
+                const url = `${window.location.origin}/obs.html?${encodedList}&${speed}@${direction}`;
+                navigator.clipboard.writeText(url).then(() => {
+                    button.textContent = "Copied!";
+                    setTimeout(() => {
+                        button.textContent = "Copy";
+                    }, 2000);
+                }).catch(err => {
+                    alert("Failed to copy URL: " + err);
+                });
+            }
+        </script>
+        <h3 style="transform:translateY(25px)">Scroll down for custom CSS</h3>
+        <br>
+        
+        <svg class="arrow" id="down-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        <br>
+        <br>
+        <br>
+        <div class="leftside">
+        <p><b>Change CSS:</b></p>
+        <br>
+        <input type="range" id="fontSize" min="10" max="100" value="18" oninput="updateCustomCSS();" style="width: 50%;">
+        <br>
+        <sub>Font size</sub>
+        <br>
+        <br>
+        <select id="fontFamily" oninput="updateCustomCSS();" style="width: 50%;">
+            <option value="Arial">Arial</option>
+            <option value="Helvetica">Helvetica</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Verdana">Verdana</option>
+            <option value="other">Other</option>
+        </select>
+        <br>
+        <sub>Font family</sub>
+        <br>
+        <br>
+        <label for="fontColor" id="fontColorLabel" style="display: block;">Font Color</label>
+        <input type="color" id="fontColor" value="#000000" oninput="document.getElementById('fontColorLabel').style.backgroundColor = this.value;updateCustomCSS();" style="width: 50%; display:none;">
+        <br>
+        <sub>Font color</sub>
+        <br>
+        <br>
+        <label for="backgroundColor" id="backgroundColorLabel" style="display: block;">Background Color</label>
+        <input type="color" id="backgroundColor" value="#ffffff" oninput="document.getElementById('backgroundColorLabel').style.backgroundColor = this.value;updateCustomCSS();" style="width: 50%; display:none;">
+        <br>
+        <sub>Background color</sub>
+        </div>
+        <div class="verticalline"></div>
+        <div class="rightside">
+        <div class="custom-css">
+        <embed src="/prev" height="500px" id="custom-css-preview" style="background-color: #fff; align-items: center;">
+        <script>
+            const customCSS = document.getElementById("custom-css-preview");
+            function updateCustomCSS() {
+                const fontSize = document.getElementById("fontSize").value;
+                const fontFamily = document.getElementById("fontFamily").value;
+                const fontColor = document.getElementById("fontColor").value;
+                const backgroundColor = document.getElementById("backgroundColor").value;
+                const css = `font-size: ${fontSize}px; font-family: ${fontFamily}; color: ${fontColor}; background-color: ${backgroundColor};`;
+                customCSS.setAttribute("src", `${window.location.origin}/custom.html?${btoa(css)}`);
+                document.querySelector(".codeblock").textContent = `body { ${css} }`;
+                if (fontFamily == 'other') {
+                    document.getElementById('warningbox').style.display = 'block'
+                } else {
+                    document.getElementById('warningbox').style.display = 'none'
+                }
+            }
+            function copycss() {
+                const code = document.querySelector(".codeblock").textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    document.querySelector(".codeblock").innerHTML = "Copied to clipboard!";
+                }).catch(err => {
+                    alert("Failed to copy CSS: " + err);
+                });
+            }
+        </script>
+        
+        </div>
+        <div class="codeblock" onclick="copycss();">
+            <p>(CSS will go here once you make a change)</p>
+        </div>
+        <div id="warningbox" class="warningbox" style="display:none;">
+            <p>Warning: By using the font 'other', you must put the font of your choice in the custom CSS manually.</p>
+        </div>
+        </div>
+    </body>
+</html>

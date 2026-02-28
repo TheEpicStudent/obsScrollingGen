@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>scrool</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        
+        <div class="lazy">
+            <marquee>
+                <div class="horizontal">
+            <p>|</p>
+            <p>|</p>
+            <p>|</p>
+            </div>
+            </marquee>
+        </div>
+        
+        <style>
+            .lazy {
+                display: flex;
+                flex-direction: row;
+                width: 100%;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+                top: 50%;
+                position: relative;
+            }
+            p {
+                margin-right: 30px;
+                top: 50%;
+                position: relative;
+            }
+            .horizontal {
+                display: flex;
+                flex-direction: row;
+                top: 50%;
+                position: relative;
+            }
+        </style>
+        <script>
+            const bar = document.querySelector(".horizontal");
+            const href = window.location.href;
+            if (href.includes("?&@") || !href.includes("?") || href.includes("?&")) {
+                const p = document.createElement("p");
+                p.textContent = "No data provided.";
+                bar.appendChild(p);
+                throw new Error("No data provided.");
+            }
+            const base = href.split("?")[1];
+            const base2 = base.split("&")[0];
+            const list = atob(base2);
+            const items = list.split(",");
+            items.forEach(item => {
+                const p = document.createElement("p");
+                p.textContent = item;
+                bar.appendChild(p);
+            });
+            const marquee = document.querySelector("marquee");
+            const speed = href.split("&")[1].split("@")[0];
+            const direction = href.split("@")[1];
+            marquee.setAttribute("direction", direction);
+            marquee.setAttribute("scrollamount", speed);
+        </script>
+    </body>
+</html>
